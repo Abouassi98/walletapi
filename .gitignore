@@ -35,3 +35,9 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Local application configuration (contains credentials) ###
+/src/main/resources/application.properties
+.env
+.env.*
+!.env.example

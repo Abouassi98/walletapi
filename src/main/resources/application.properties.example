@@ -1,0 +1,32 @@
+# Copy this file to application.properties for local development.
+# Supply all credential values through environment variables; never commit them.
+
+# Application
+spring.application.name=walletapi
+server.port=${SERVER_PORT:8080}
+
+# PostgreSQL
+spring.datasource.url=${DB_URL}
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# JPA
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=${JPA_DDL_AUTO:none}
+spring.jpa.show-sql=${JPA_SHOW_SQL:false}
+
+# Flyway
+spring.flyway.enabled=${FLYWAY_ENABLED:false}
+spring.flyway.locations=classpath:db/migration
+
+# JWT
+security.jwt.secret=${JWT_SECRET}
+security.jwt.expiry-ms=${JWT_EXPIRY_MS:900000}
+
+# IP allowlist
+security.allowed-ips=${ALLOWED_IPS:127.0.0.1,::1}
+
+# Logging
+logging.level.com.example.walletapi=${APP_LOG_LEVEL:INFO}
+logging.level.org.springframework.security=${SECURITY_LOG_LEVEL:INFO}
